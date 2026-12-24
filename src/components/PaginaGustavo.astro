@@ -1,0 +1,211 @@
+---
+// Site do Gustavo. Movimento da abertura: um riser (o duto que liga o navio ao
+// fundo do mar) se desenha sozinho, e depois a luz corre por dentro dele.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree';
+import BandeirasIdiomas from '@/components/BandeirasIdiomas.astro';
+import SEO from '@/components/SEO.astro';
+import { CAMINHOS, CONTATO, TEXTOS, type Idioma } from '@/lib/gustavo';
+
+const { idioma } = Astro.props as { idioma: Idioma };
+const t = TEXTOS[idioma];
+const caminho = CAMINHOS[idioma];
+const zap = `https://wa.me/${CONTATO.telefone.slice(1)}`;
+// Duas versões do desenho: baixa no celular (acima do nome), alta no computador.
+const artes = [
+  { classe: 'baixa', altura: 370, riser: 'M 290 132 C 292 200, 290 260, 230 292 C 190 314, 130 315, 74 315', fundo: 'M-500 328 C -200 310, -40 340, 60 326 S 260 334, 500 318' },
+  { classe: 'alta', altura: 760, riser: 'M 290 132 C 292 330, 300 520, 236 640 C 196 712, 130 706, 74 706', fundo: 'M-500 718 C -200 700, -40 730, 60 716 S 260 724, 400 708' },
+];
+---
+
+<!doctype html>
+<html lang={t.lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0e2a1c" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <SEO title={t.titulo} description={t.descricao} path={caminho} image="/og.jpg" noindex />
+  </head>
+  <body>
+    <header class="capa">
+      <nav>
+        <span class="marca">GO</span>
+        <BandeirasIdiomas atual={idioma} caminhos={CAMINHOS} />
+      </nav>
+
+      {artes.map((a) => (
+        <svg class={`mar ${a.classe}`} viewBox={`0 0 400 ${a.altura}`} preserveAspectRatio="xMaxYMax meet" aria-hidden="true">
+          <path class="onda" d="M-500 126 q25 -7 50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0 t50 0" />
+          <g class="navio">
+            <path d="M248 112 H392 L378 132 H262 Z" />
+            <path d="M270 112 V92 H298 V112 M306 112 V100 H334 V112 M344 112 V78 L352 62 L360 78 V112 M352 62 L372 40" />
+          </g>
+          <path class="riser" pathLength="1" d={a.riser} />
+          <path class="fluxo" pathLength="1" d={a.riser} />
+          <path class="fundo" d={a.fundo} />
+          <rect class="poco" x="56" y={a.altura - 66} width="20" height="22" rx="3" />
+        </svg>
+      ))}
+
+      <div class="texto">
+        <img class="foto" src="/foto.jpg" alt={CONTATO.nome} width="132" height="132" />
+        <p class="cidade">{t.cidade}</p>
+        <h1>Gustavo<br />Oliveira</h1>
+        <p class="cargo">{t.cargo}</p>
+        <p class="frase">{t.frase[0]} <em>{t.frase[1]}</em></p>
+        <div class="acoes">
+          <a class="botao cheio" href={zap}>{t.falar}</a>
+          <a class="botao" href="/gustavo-oliveira.vcf" download>{t.salvar}</a>
+          <a class="botao" href={t.cvArquivo} download>{t.cv}</a>
+        </div>
+        <p class="atalhos">
+          <a href={`mailto:${CONTATO.email}`}>{t.email}</a>
+          <a href={CONTATO.linkedin}>LinkedIn</a>
+        </p>
+      </div>
+    </header>
+
+    <main>
+      <section><div class="coluna">
+        <h2>{t.fazT}</h2>
+        <p class="grande">{t.faz}</p>
+        <ul class="areas">
+          {t.areas.map(([a, b]) => (<li><h3>{a}</h3><p>{b}</p></li>))}
+        </ul>
+      </div></section>
+
+      <section><div class="coluna">
+        <h2>{t.trajT}</h2>
+        <ol class="linha">
+          {t.experiencia.map(([quando, cargo, onde]) => (
+            <li><p class="quando">{quando}</p><h3>{onde}</h3><p>{cargo}</p></li>
+          ))}
+        </ol>
+      </div></section>
+
+      <section><div class="coluna">
+        <h2>{t.projT}</h2>
+        <ol class="linha">
+          {t.projetos.map(([quando, nome, texto]) => (
+            <li><p class="quando">{quando}</p><h3>{nome}</h3><p>{texto}</p></li>
+          ))}
+        </ol>
+      </div></section>
+
+      <section><div class="coluna">
+        <h2>{t.campoT}</h2>
+        <ul class="eventos">{t.eventos.map((e) => <li>{e}</li>)}</ul>
+      </div></section>
+
+      <section><div class="coluna">
+        <h2>{t.dizemT}</h2>
+        {t.dizem.map(([frase, quem]) => (
+          <figure><blockquote>{frase}</blockquote><figcaption>{quem}</figcaption></figure>
+        ))}
+      </div></section>
+
+      <section><div class="coluna">
+        <h2>{t.formT}</h2>
+        <ul class="lista">
+          {t.formacao.map(([a, b]) => (<li><span>{a}</span><span>{b}</span></li>))}
+          {t.idiomas.map(([a, b]) => (<li><span>{a}</span><span>{b}</span></li>))}
+        </ul>
+      </div></section>
+    </main>
+
+    <footer>
+      <div class="coluna">
+        <h2>{t.contatoT}</h2>
+        <p class="contato"><a href={zap}>{CONTATO.telefoneBonito}</a><br /><a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a></p>
+        <div class="acoes">
+          <a class="botao cheio" href={zap}>{t.falar}</a>
+          <a class="botao" href="/gustavo-oliveira.vcf" download>{t.salvar}</a>
+          <a class="botao" href={t.cvArquivo} download>{t.cv}</a>
+        </div>
+        <p><a href="/cartao/">{idioma === "en" ? "Business card with QR codes" : idioma === "es" ? "Tarjeta con códigos QR" : "Cartão de visitas com QR Code"}</a></p>
+        <div class="qr"><img src="/qr.svg" alt="QR code" width="160" height="160" /><p>{t.qr}</p></div>
+      </div>
+    </footer>
+
+    <style is:global>
+      :root { --mata: #14452f; --preto: #0a0a0a; --branco: #ffffff; --nevoa: #b9c9be; --color-dourado: #ffffff; --titulo: 'Archivo Variable', system-ui, sans-serif; }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body { margin: 0; background: var(--preto); color: var(--branco); font-family: 'Figtree Variable', system-ui, sans-serif; font-size: 1.08rem; line-height: 1.6; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+      p, ul, ol, figure { margin: 0 0 1rem; padding: 0; }
+      ul, ol { list-style: none; }
+      a { color: inherit; }
+      a:focus-visible { outline: 3px solid var(--branco); outline-offset: 3px; }
+      h1, h2, h3 { font-family: var(--titulo); margin: 0; line-height: 1.02; font-stretch: 118%; }
+      h1 { font-size: clamp(3.3rem, 15vw, 7.5rem); font-weight: 750; letter-spacing: -0.03em; margin-bottom: 1rem; }
+      h2 { font-size: clamp(1.9rem, 7.5vw, 3rem); font-weight: 700; letter-spacing: -0.02em; margin-bottom: 1.6rem; }
+      h3 { font-size: 1.2rem; font-weight: 650; line-height: 1.2; font-stretch: 108%; }
+      .coluna { max-width: 66rem; margin: 0 auto; padding: 0 1.5rem; }
+      .capa { position: relative; min-height: 100svh; display: flex; flex-direction: column; background: linear-gradient(180deg, #1b5a3d 0%, var(--mata) 35%, #0b2619 100%); overflow: hidden; }
+      nav { position: relative; z-index: 2; display: flex; justify-content: space-between; align-items: center; padding: 1.1rem 1.5rem; font-size: 0.95rem; }
+      nav ul { display: flex; gap: 0.1rem; margin: 0; padding: 0; list-style: none; }
+      nav a { display: inline-flex; padding: 0.5rem; }
+      .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+      .marca { font-family: var(--titulo); font-weight: 800; font-stretch: 125%; border: 2px solid var(--branco); border-radius: 999px; width: 2.6rem; height: 2.6rem; display: grid; place-items: center; font-size: 0.9rem; }
+      .mar { display: block; width: 100%; height: 24svh; margin-top: -2.5rem; overflow: visible; fill: none; stroke: var(--nevoa); stroke-width: 1.6; }
+      .onda { opacity: 0.45; animation: onda 9s linear infinite; }
+      .navio { opacity: 0.85; animation: boia 6s ease-in-out infinite; }
+      .fundo { opacity: 0.5; }
+      .poco { fill: var(--branco); stroke: none; opacity: 0; animation: acende 0.8s 3s forwards; }
+      .riser { stroke: var(--branco); stroke-width: 3; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: desenha 2.8s 0.3s cubic-bezier(0.6, 0, 0.3, 1) forwards; }
+      .fluxo { stroke: #0a0a0a; stroke-width: 3; stroke-linecap: round; stroke-dasharray: 0.012 0.155; opacity: 0; animation: acende 1s 3.1s forwards, corre 9s 3.1s linear infinite; }
+      @keyframes desenha { to { stroke-dashoffset: 0; } }
+      @keyframes corre { to { stroke-dashoffset: -1.002; } }
+      @keyframes acende { to { opacity: 1; } }
+      @keyframes onda { to { transform: translateX(100px); } }
+      @keyframes boia { 50% { transform: translateY(4px); } }
+      .texto { position: relative; z-index: 1; padding: 0.8rem 1.5rem 2.5rem; max-width: 42rem; }
+      .alta { display: none; }
+      .foto { display: block; width: 8.25rem; height: 8.25rem; border-radius: 50%; object-fit: cover; object-position: 62% 40%; border: 3px solid var(--branco); margin-bottom: 1rem; }
+      .cidade { color: var(--nevoa); margin-bottom: 0.4rem; font-size: 0.95rem; }
+      .cargo { font-weight: 600; }
+      .frase { color: var(--nevoa); max-width: 26ch; font-size: 1.2rem; }
+      .frase em { font-style: normal; color: var(--branco); }
+      .acoes { display: flex; flex-wrap: wrap; gap: 0.7rem; margin: 1.4rem 0 1rem; }
+      .botao { display: inline-block; padding: 0.85rem 1.4rem; border-radius: 999px; border: 1.5px solid var(--nevoa); text-decoration: none; font-weight: 650; font-size: 1rem; }
+      .botao.cheio { background: var(--branco); border-color: var(--branco); color: var(--preto); }
+      .atalhos { display: flex; gap: 1.4rem; margin: 0; font-size: 0.98rem; }
+      main section { padding: 4.5rem 0; background: var(--branco); color: var(--preto); --fraco: #474747; --risco: var(--mata); }
+      main section:nth-of-type(even) { background: var(--preto); color: var(--branco); --fraco: #bdbdbd; --risco: #5fa57f; }
+      main section > .coluna > :last-child { margin-bottom: 0; }
+      .grande { font-size: 1.25rem; max-width: 40rem; }
+      .areas { display: grid; gap: 1.4rem; margin-top: 2rem; }
+      .areas li { border-top: 2px solid var(--risco); padding-top: 0.9rem; }
+      .areas p, .linha p { color: var(--fraco); margin: 0.2rem 0 0; }
+      .linha { border-left: 2px solid var(--risco); max-width: 42rem; }
+      .linha li { position: relative; padding: 0 0 2rem 1.5rem; }
+      .linha li::before { content: ''; position: absolute; left: -7px; top: 0.45rem; width: 12px; height: 12px; border-radius: 50%; background: var(--risco); }
+      .linha .quando { font-size: 0.9rem; margin: 0 0 0.2rem; }
+      .eventos { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+      .eventos li { padding: 0.5rem 1rem; border-radius: 999px; border: 1.5px solid currentColor; }
+      figure { max-width: 40rem; margin-bottom: 2rem; }
+      blockquote { margin: 0; font-size: 1.3rem; line-height: 1.45; }
+      figcaption { color: var(--fraco); font-size: 0.9rem; margin-top: 0.6rem; }
+      .lista li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid color-mix(in srgb, currentColor 18%, transparent); max-width: 42rem; }
+      .lista span:last-child { color: var(--fraco); text-align: right; }
+      footer { padding: 4rem 0; background: var(--mata); }
+      .contato { font-size: 1.2rem; overflow-wrap: anywhere; }
+      .qr { display: flex; align-items: center; gap: 1.2rem; margin-top: 2.5rem; max-width: 30rem; color: var(--nevoa); font-size: 0.95rem; }
+      .qr img { width: 8rem; height: 8rem; flex: none; border-radius: 12px; }
+      .qr p { margin: 0; }
+      @media (min-width: 56rem) {
+        .areas { grid-template-columns: repeat(3, 1fr); }
+        .baixa { display: none; }
+        .alta { display: block; position: absolute; right: 0; bottom: 0; width: 55%; height: 92%; margin: 0; }
+        .texto { margin: auto 0; padding: 2rem clamp(1.5rem, 8vw, 8rem); max-width: 52rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .riser { animation: none; stroke-dashoffset: 0; }
+        .fluxo { display: none; }
+        .poco { animation: none; opacity: 1; }
+        .onda, .navio { animation: none; }
+      }
+    </style>
+  </body>
+</html>

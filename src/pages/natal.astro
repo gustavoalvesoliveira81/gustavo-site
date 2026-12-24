@@ -1,0 +1,41 @@
+---
+// Cartão de Natal da Joana pro Gustavo. Só ele recebe este endereço; o site
+// que ele manda pras pessoas é /gustavo/, sem a mensagem.
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/figtree';
+import SEO from '@/components/SEO.astro';
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <link rel="icon" href="/icone.svg" type="image/svg+xml" />
+    <SEO title="Feliz Natal, Gus" description="Um presente pra você." path="/natal/" image="/og.jpg" noindex />
+  </head>
+  <body>
+    <main>
+      <h1>Feliz Natal, Gus</h1>
+      <p>você vive mandando contato e currículo pra um e pra outro</p>
+      <p>agora é um link só. tá tudo aí dentro, com a sua história contada do jeito que ela merece</p>
+      <p>que ele te abra portas. eu já sei o tamanho de quem tá do outro lado</p>
+      <p class="assina">com amor, Jo</p>
+      <a href="/">abrir o meu site</a>
+    </main>
+    <style is:global>
+      body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: linear-gradient(180deg, #14452f, #0a0a0a); color: #ffffff; font: 1.2rem/1.6 'Figtree Variable', system-ui, sans-serif; }
+      main { max-width: 26rem; padding: 2rem 1.6rem; }
+      h1 { font: 750 3.2rem/1.02 'Archivo Variable', system-ui, sans-serif; font-stretch: 118%; margin: 0 0 1.6rem; }
+      p { margin: 0 0 1rem; animation: surge 0.9s both; }
+      p:nth-of-type(1) { animation-delay: 0.4s; }
+      p:nth-of-type(2) { animation-delay: 1.3s; }
+      p:nth-of-type(3) { animation-delay: 2.2s; }
+      .assina { animation-delay: 3s; color: #ffffff; }
+      a { display: inline-block; margin-top: 1rem; padding: 0.95rem 1.7rem; border-radius: 999px; background: #ffffff; color: #0a0a0a; font-weight: 650; text-decoration: none; animation: surge 0.9s 3.6s both; }
+      @keyframes surge { from { opacity: 0; transform: translateY(8px); } }
+      @media (prefers-reduced-motion: reduce) { p, a { animation: none; } }
+    </style>
+  </body>
+</html>

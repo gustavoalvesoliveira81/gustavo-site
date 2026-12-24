@@ -1,0 +1,48 @@
+---
+// Folha do currículo (pt, en e es). Os PDFs em public/gustavo/ saem daqui:
+// node scripts/gerar-gustavo.mjs depois do build.
+import { CONTATO, TEXTOS, type Idioma } from '@/lib/gustavo';
+const idiomas: Idioma[] = ['pt', 'en', 'es'];
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Gustavo Oliveira · currículo</title>
+    <style is:global>
+      @page { size: A4; margin: 14mm 16mm; }
+      body { margin: 0; font-family: Helvetica, Arial, sans-serif; color: #0a0a0a; font-size: 9.6pt; line-height: 1.45; }
+      article + article { break-before: page; }
+      h1 { font-size: 24pt; margin: 0; color: #0a0a0a; }
+      h2 { font-size: 10pt; text-transform: uppercase; letter-spacing: 0.08em; color: #14452f; border-bottom: 1px solid #dddddd; padding-bottom: 3px; margin: 14px 0 8px; }
+      h3 { font-size: 10pt; margin: 0; }
+      p { margin: 0 0 4px; }
+      .item { display: grid; grid-template-columns: 34mm 1fr; gap: 4mm; margin-bottom: 7px; break-inside: avoid; }
+      .quando { color: #555555; }
+      a { color: inherit; text-decoration: none; }
+    </style>
+  </head>
+  <body>
+    {idiomas.map((i) => {
+      const t = TEXTOS[i];
+      return (
+        <article id={i}>
+          <h1>{CONTATO.nome}</h1>
+          <p><strong>{t.cargo}</strong></p>
+          <p>{t.cidade} · {CONTATO.telefoneBonito} · <a href={`mailto:${CONTATO.email}`}>{CONTATO.email}</a> · <a href={CONTATO.linkedin}>linkedin.com/in/galvesoliveira</a></p>
+          <h2>{t.fazT}</h2>
+          <p>{t.faz}</p>
+          <h2>{t.trajT}</h2>
+          {t.experiencia.map(([q, c, o]) => (<div class="item"><p class="quando">{q}</p><div><h3>{o}</h3><p>{c}</p></div></div>))}
+          <h2>{t.projT}</h2>
+          {t.projetos.map(([q, n, x]) => (<div class="item"><p class="quando">{q}</p><div><h3>{n}</h3><p>{x}</p></div></div>))}
+          <h2>{t.formT}</h2>
+          {t.formacao.map(([a, b]) => (<p>{a}{b && ` · ${b}`}</p>))}
+          <p>{t.idiomas.map(([a, b]) => `${a} (${b})`).join(' · ')}</p>
+        </article>
+      );
+    })}
+  </body>
+</html>

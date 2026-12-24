@@ -1,0 +1,11 @@
+{
+  "name": "gustavo-site",
+  "type": "module",
+  "private": true,
+  "scripts": { "dev": "astro dev", "build": "astro build", "preview": "astro preview" },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource-variable/figtree": "^5.3.1",
+    "astro": "^4.16.7"
+  }
+}

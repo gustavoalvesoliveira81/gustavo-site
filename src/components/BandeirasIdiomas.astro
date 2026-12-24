@@ -1,0 +1,75 @@
+---
+// Bandeiras de idioma, no canto direito do topo, acima do menu (pedido da Joana
+// em 23/12/2026). Desenhos em vetor: emoji de bandeira vira letras no Windows.
+// Brasil = português, Estados Unidos = inglês, Espanha = espanhol.
+import { IDIOMAS, type Idioma } from '@/lib/idiomas';
+
+interface Props {
+  atual: Idioma;
+  /** endereço desta mesma página em cada idioma */
+  caminhos: Record<Idioma, string>;
+}
+
+const { atual, caminhos } = Astro.props;
+const ids = Object.keys(IDIOMAS) as Idioma[];
+---
+
+<ul class="flex items-center justify-end gap-1">
+  {
+    ids.map((id) => (
+      <li>
+        <a
+          href={caminhos[id]}
+          hreflang={IDIOMAS[id].lang}
+          lang={IDIOMAS[id].lang}
+          title={IDIOMAS[id].nome}
+          aria-current={id === atual ? 'true' : undefined}
+          class:list={['bandeira inline-flex rounded-full p-2', id === atual && 'bandeira-atual']}
+        >
+          <svg width="26" height="18" viewBox="0 0 26 18" aria-hidden="true">
+            {id === 'pt' && (
+              <>
+                <rect width="26" height="18" fill="#009C3B" />
+                <path d="M13 2.4 23.2 9 13 15.6 2.8 9Z" fill="#FFDF00" />
+                <circle cx="13" cy="9" r="3.9" fill="#002776" />
+                <path d="M9.3 8.1c2.6-.5 5.3.1 7.4 1.6" stroke="#fff" stroke-width=".7" fill="none" />
+              </>
+            )}
+            {id === 'en' && (
+              <>
+                <rect width="26" height="18" fill="#fff" />
+                <path d="M0 0h26v1.385H0zm0 2.77h26v1.385H0zm0 2.77h26v1.385H0zm0 2.77h26v1.385H0zm0 2.77h26v1.385H0zm0 2.77h26v1.385H0zm0 2.77h26V18H0z" fill="#B22234" />
+                <rect width="11" height="9.7" fill="#3C3B6E" />
+                <path d="M2 1.8h0M5.5 1.8h0M9 1.8h0M3.75 4h0M7.25 4h0M2 6.2h0M5.5 6.2h0M9 6.2h0M3.75 8.3h0M7.25 8.3h0" stroke="#fff" stroke-width="1.1" stroke-linecap="round" />
+              </>
+            )}
+            {id === 'es' && (
+              <>
+                <rect width="26" height="18" fill="#AA151B" />
+                <rect y="4.5" width="26" height="9" fill="#F1BF00" />
+                <rect x="6" y="6.6" width="3.6" height="4.8" rx="1.4" fill="#AA151B" />
+              </>
+            )}
+          </svg>
+          <span class="sr-only">{IDIOMAS[id].leitor}</span>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  .bandeira svg {
+    border-radius: 3px;
+    outline: 1.5px solid transparent;
+    outline-offset: 2px;
+    opacity: 0.7;
+  }
+  .bandeira:hover svg,
+  .bandeira-atual svg {
+    opacity: 1;
+  }
+  .bandeira-atual svg {
+    outline-color: var(--color-dourado);
+  }
+</style>
