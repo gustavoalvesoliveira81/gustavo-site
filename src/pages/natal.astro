@@ -16,6 +16,20 @@ import SEO from '@/components/SEO.astro';
     <SEO title="Feliz Natal, Gus" description="Um presente pra você." path="/natal/" image="/og.jpg" noindex />
   </head>
   <body>
+    <svg class="laco" viewBox="0 0 400 210" aria-hidden="true">
+      <defs>
+        <linearGradient id="fita" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e3262f" /><stop offset="1" stop-color="#a80f1a" /></linearGradient>
+      </defs>
+      <rect x="-400" y="62" width="1200" height="28" fill="url(#fita)" />
+      <path fill="#b3121d" d="M188 84 C170 120 146 152 118 186 L142 180 L150 204 C172 166 192 126 206 92 Z" />
+      <path fill="#b3121d" d="M212 84 C230 120 254 152 282 186 L258 180 L250 204 C228 166 208 126 194 92 Z" />
+      <path fill="url(#fita)" d="M196 70 C160 20 96 4 80 38 C62 76 104 116 196 88 Z" />
+      <path fill="url(#fita)" d="M204 70 C240 20 304 4 320 38 C338 76 296 116 204 88 Z" />
+      <path fill="#7d0a13" d="M190 72 C160 48 120 36 110 52 C104 68 136 86 190 82 Z" />
+      <path fill="#7d0a13" d="M210 72 C240 48 280 36 290 52 C296 68 264 86 210 82 Z" />
+      <rect x="178" y="56" width="44" height="42" rx="13" fill="#d81e28" />
+      <path fill="none" stroke="#ff7a7f" stroke-width="3" stroke-linecap="round" opacity="0.7" d="M94 40 C102 22 134 22 162 38 M306 40 C298 22 266 22 238 38 M188 66 q12 -6 24 0" />
+    </svg>
     <main>
       <h1>Feliz Natal, Gus</h1>
       <p>você vive mandando contato e currículo pra um e pra outro</p>
@@ -25,8 +39,9 @@ import SEO from '@/components/SEO.astro';
       <a href="/">abrir o meu site</a>
     </main>
     <style is:global>
-      body { margin: 0; min-height: 100svh; display: grid; place-items: center; background: linear-gradient(180deg, #14452f, #0a0a0a); color: #ffffff; font: 1.2rem/1.6 'Figtree Variable', system-ui, sans-serif; }
-      main { max-width: 26rem; padding: 2rem 1.6rem; }
+      body { margin: 0; min-height: 100svh; display: flex; flex-direction: column; align-items: center; overflow-x: hidden; background: linear-gradient(180deg, #14452f, #0a0a0a); color: #ffffff; font: 1.2rem/1.6 'Figtree Variable', system-ui, sans-serif; }
+      main { max-width: 26rem; padding: 0.6rem 1.6rem 2.5rem; margin-bottom: auto; }
+      .laco { width: min(100%, 19rem); height: auto; overflow: visible; margin: auto 0 0; flex: none; filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35)); animation: surge 1s both; }
       h1 { font: 750 3.2rem/1.02 'Archivo Variable', system-ui, sans-serif; font-stretch: 118%; margin: 0 0 1.6rem; }
       p { margin: 0 0 1rem; animation: surge 0.9s both; }
       p:nth-of-type(1) { animation-delay: 0.4s; }
